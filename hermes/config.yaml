@@ -1,0 +1,34 @@
+model:
+  provider: openai-codex
+  default: gpt-5.5
+providers: {}
+fallback_providers: []
+toolsets:
+  - hermes-cli
+skills:
+  external_dirs:
+    - /workspace/skills
+agent:
+  max_turns: 60
+  gateway_timeout: 1800
+  gateway_timeout_warning: 900
+  reasoning_effort: medium
+terminal:
+  backend: local
+  cwd: /workspace
+  timeout: 300
+  persistent_shell: true
+compression:
+  enabled: true
+  threshold: 0.5
+  target_ratio: 0.2
+auxiliary:
+  vision:
+    provider: auto
+    model: ''
+  compression:
+    provider: auto
+    model: ''
+  title_generation:
+    provider: auto
+    model: ''
